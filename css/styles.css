@@ -1776,6 +1776,505 @@ kbd {
   font-weight: 600;
 }
 
+/* ---------- Animated Mascots & Live 2-Team Race Arena ---------- */
+
+@keyframes mascotBounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+@keyframes mascotCheer {
+  0% { transform: translateY(0) scale(1); }
+  30% { transform: translateY(-14px) scale(1.12) rotate(-6deg); }
+  60% { transform: translateY(-6px) scale(1.06) rotate(6deg); }
+  100% { transform: translateY(0) scale(1); }
+}
+
+@keyframes mascotOops {
+  0%, 100% { transform: translateX(0) rotate(0); }
+  25% { transform: translateX(-6px) rotate(-10deg); }
+  75% { transform: translateX(6px) rotate(10deg); }
+}
+
+@keyframes wingFlap {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(-12deg); }
+}
+
+@keyframes cloudDrift {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(12px); }
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.45; transform: scale(0.85) rotate(0deg); }
+  50% { opacity: 1; transform: scale(1.2) rotate(15deg); }
+}
+
+@keyframes floatScore {
+  0% { opacity: 0; transform: translateY(8px) scale(0.8); }
+  20% { opacity: 1; transform: translateY(-6px) scale(1.08); }
+  80% { opacity: 1; transform: translateY(-18px) scale(1); }
+  100% { opacity: 0; transform: translateY(-28px) scale(0.95); }
+}
+
+@keyframes bugWiggle {
+  0%, 100% { transform: rotate(-6deg) translateY(0); }
+  50% { transform: rotate(6deg) translateY(-2px); }
+}
+
+@keyframes eqPulse {
+  0%, 100% { height: 6px; }
+  50% { height: 20px; }
+}
+
+@keyframes trainChug {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-3px) rotate(-2deg); }
+}
+
+.mascot-svg {
+  display: block;
+  overflow: visible;
+  filter: drop-shadow(0 3px 4px rgba(30, 41, 59, 0.14));
+}
+
+.mascot-svg.mood-idle {
+  animation: mascotBounce 2.2s ease-in-out infinite;
+}
+
+.mascot-svg.mood-happy,
+.mascot-svg.mood-winner {
+  animation: mascotCheer 0.7s ease-in-out infinite;
+}
+
+.mascot-svg.mood-oops {
+  animation: mascotOops 0.45s ease-in-out 2;
+}
+
+.mascot-svg .wing-left {
+  transform-origin: 18px 46px;
+  animation: wingFlap 1.2s ease-in-out infinite;
+}
+
+.mascot-svg .wing-right {
+  transform-origin: 62px 46px;
+  animation: wingFlap 1.2s ease-in-out infinite reverse;
+}
+
+/* Live 2-Team Race Arena */
+
+.race-arena {
+  width: 100%;
+  background: var(--surface);
+  border: 2px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 10px 14px;
+  box-shadow: var(--shadow-soft);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.race-arena-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.race-arena-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.94rem;
+  color: var(--ink);
+}
+
+.race-lanes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.race-lane {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 9px 12px;
+  border-radius: 14px;
+  border: 2px solid var(--border);
+  background: var(--surface-warm);
+  text-align: left;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+}
+
+.race-lane.team-a.active-turn {
+  border-color: var(--team-a);
+  background: var(--team-a-soft);
+  box-shadow: 0 3px 0 rgba(220, 38, 38, 0.25);
+}
+
+.race-lane.team-b.active-turn {
+  border-color: var(--team-b);
+  background: var(--team-b-soft);
+  box-shadow: 0 3px 0 rgba(37, 99, 235, 0.25);
+}
+
+.lane-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.lane-name {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-weight: 800;
+  font-size: 0.92rem;
+}
+
+.lane-streak {
+  font-size: 0.74rem;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: var(--radius-pill);
+  background: var(--coral);
+  color: #fff;
+}
+
+.lane-score-box {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.lane-goal-small {
+  font-size: 0.74rem;
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.track-road {
+  position: relative;
+  height: 44px;
+  border-radius: 12px;
+  background: linear-gradient(180deg, #f1f5f9 0%, #e2e8f0 100%);
+  border: 1.5px solid var(--border-strong);
+  overflow: visible;
+  display: flex;
+  align-items: center;
+  padding: 0 34px 0 6px;
+}
+
+.track-progress-fill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  border-radius: 10px;
+  transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  opacity: 0.24;
+}
+
+.race-lane.team-a .track-progress-fill {
+  background: linear-gradient(90deg, #fb923c, #dc2626);
+}
+
+.race-lane.team-b .track-progress-fill {
+  background: linear-gradient(90deg, #38bdf8, #2563eb);
+}
+
+.track-runner {
+  position: absolute;
+  top: 50%;
+  transform: translate(-10%, -54%);
+  transition: left 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 3;
+  display: flex;
+  align-items: center;
+}
+
+.runner-bubble {
+  position: absolute;
+  bottom: 42px;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  padding: 2px 9px;
+  border-radius: var(--radius-pill);
+  background: var(--ink);
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 800;
+  box-shadow: 0 3px 8px rgba(15, 23, 42, 0.2);
+  animation: popIn 0.22s ease;
+  pointer-events: none;
+}
+
+.runner-float-pts {
+  position: absolute;
+  top: -18px;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font-family: var(--font-display);
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--green-dark);
+  background: var(--green-soft);
+  border: 1.5px solid var(--green);
+  padding: 1px 8px;
+  border-radius: var(--radius-pill);
+  animation: floatScore 1.3s ease forwards;
+  pointer-events: none;
+  z-index: 6;
+}
+
+.track-finish-flag {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 1.15rem;
+  z-index: 2;
+}
+
+/* Animated Hero Cartoon Scene */
+
+.hero-cartoon-stage {
+  position: relative;
+  background: linear-gradient(180deg, #e0f2fe 0%, #fef9c3 68%, #dcfce7 68%, #bbf7d0 100%);
+  border: 2px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 18px 16px 12px;
+  overflow: hidden;
+  margin-bottom: 14px;
+}
+
+.cloud {
+  position: absolute;
+  font-size: 1.3rem;
+  opacity: 0.85;
+  animation: cloudDrift 5s ease-in-out infinite;
+}
+
+.cloud-1 { top: 6px; left: 14px; }
+.cloud-2 { top: 10px; right: 18px; animation-delay: 1.5s; }
+
+.sparkle {
+  position: absolute;
+  font-size: 1rem;
+  animation: twinkle 2.4s ease-in-out infinite;
+}
+
+.sp-1 { top: 26px; left: 46%; }
+.sp-2 { top: 14px; right: 32%; animation-delay: 0.8s; }
+
+.hero-racers {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-around;
+  gap: 8px;
+  padding-top: 18px;
+}
+
+.hero-racer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.speech-chip {
+  font-size: 0.74rem;
+  font-weight: 800;
+  padding: 3px 9px;
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  border: 1.5px solid var(--border-strong);
+  box-shadow: var(--shadow-soft);
+  white-space: nowrap;
+}
+
+.chip-a { color: var(--team-a); border-color: #fca5a5; }
+.chip-b { color: var(--team-b); border-color: #93c5fd; }
+
+.hero-vs-badge {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.15rem;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--coral);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 3px 0 var(--coral-dark);
+  margin-bottom: 14px;
+}
+
+.hero-track-ground {
+  position: relative;
+  z-index: 2;
+  margin-top: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 10px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.78);
+  border: 1.5px dashed var(--border-strong);
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: var(--teal-dark);
+}
+
+.track-dash::before {
+  content: "🏃 Race to 100 pts!";
+}
+
+/* Sidebar Solo Coach Card */
+
+.sidebar-coach {
+  margin-top: 10px;
+  padding: 12px;
+  border-radius: 14px;
+  background: var(--surface-warm);
+  border: 1.5px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.sidebar-coach-text {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--ink-soft);
+  line-height: 1.35;
+}
+
+.sidebar-coach-text strong {
+  display: block;
+  color: var(--teal-dark);
+  font-family: var(--font-display);
+  font-size: 0.88rem;
+}
+
+/* Stage Mini-Animations */
+
+.mini-anim-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  font-size: 0.8rem;
+  font-weight: 800;
+}
+
+.bug-wiggle {
+  animation: bugWiggle 0.9s ease-in-out infinite;
+  border-color: #fda4af;
+  background: var(--rose-soft);
+}
+
+.anim-pop {
+  background: var(--green-soft);
+  border-color: #86efac;
+  color: var(--green-dark);
+  animation: popIn 0.25s ease;
+}
+
+.train-chug {
+  display: inline-block;
+  font-size: 1.4rem;
+  animation: trainChug 0.85s ease-in-out infinite;
+}
+
+.sound-eq {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 20px;
+}
+
+.sound-eq span {
+  width: 4px;
+  border-radius: 3px;
+  background: var(--coral);
+  animation: eqPulse 0.9s ease-in-out infinite;
+}
+
+.sound-eq span:nth-child(2) { animation-delay: 0.18s; background: var(--teal); }
+.sound-eq span:nth-child(3) { animation-delay: 0.36s; background: var(--sky); }
+.sound-eq span:nth-child(4) { animation-delay: 0.54s; background: var(--gold); }
+
+.chat-avatar-svg {
+  display: block;
+  flex-shrink: 0;
+  filter: drop-shadow(0 2px 4px rgba(30, 41, 59, 0.12));
+}
+
+.chat-row.speaking .chat-avatar-svg {
+  animation: mascotBounce 0.6s ease-in-out infinite;
+}
+
+/* Victory Podium Modal */
+
+.podium-stage {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 20px;
+  padding: 20px 10px 10px;
+  background: linear-gradient(180deg, #fef9c3 0%, #fff7ed 100%);
+  border: 2px solid #f3c978;
+  border-radius: var(--radius-md);
+  margin-bottom: 18px;
+}
+
+.podium-slot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.podium-block {
+  min-width: 118px;
+  padding: 12px 14px;
+  border-radius: 14px 14px 6px 6px;
+  color: #fff;
+  font-family: var(--font-display);
+  font-weight: 700;
+  text-align: center;
+}
+
+.podium-block.first {
+  background: linear-gradient(180deg, #f59e0b, #d97706);
+  min-height: 82px;
+}
+
+.podium-block.second {
+  background: linear-gradient(180deg, #64748b, #475569);
+  min-height: 58px;
+}
+
 /* ---------- Responsive Breakpoints ---------- */
 
 @media (max-width: 1080px) {
@@ -1808,7 +2307,8 @@ kbd {
   }
   .choice-grid,
   .decision-row,
-  .sound-buckets-grid {
+  .sound-buckets-grid,
+  .race-lanes {
     grid-template-columns: 1fr;
   }
   .chat-row {

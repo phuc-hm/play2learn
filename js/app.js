@@ -1,12 +1,13 @@
 /**
  * Play2Learn — Unit 10: People & Tech Quest
  * Cambridge Prepare Second Edition · Level 3
- * Full English UI · Desktop Sidebar & Keyboard Shortcuts · Solo & 2-Team Modes
+ * 100% English UI · Animated Cartoon Mascots · Live 2-Team Race Arena · Desktop Sidebar & Shortcuts
  */
 
 (function () {
   const DATA = window.UNIT10_DATA;
-  const STORAGE_KEY = "play2learn_cambridge_l3_u10_v2";
+  const ART = window.P2L_ART;
+  const STORAGE_KEY = "play2learn_cambridge_l3_u10_v3";
 
   const STAGE_META = [
     {
@@ -75,16 +76,17 @@
     {
       id: "boss",
       short: "Boss Blitz Mix",
-      badge: "Review · 10 questions",
+      badge: "Showdown · 10 items",
       icon: "🏆",
       title: "Boss Blitz: Unit 10 Showdown",
-      desc: "A fast-paced mixed review drawing questions from all 6 exercises — great for class battles!",
+      desc: "A fast-paced mixed showdown pulling from all 6 exercises — ultimate 2-team battle!",
       starsKey: "boss",
       isBoss: true
     }
   ];
 
-  // ---------- Persistent State ----------
+  const CHEER_LINES = ["Roar! Awesome!", "Zoom! +Points!", "Unstoppable!", "Genius move!", "Go! Go! Go!"];
+  const OOPS_LINES = ["Oops! Next time!", "So close!", "Keep racing!", "Shake it off!"];
 
   function loadSaved() {
     try {
@@ -98,7 +100,7 @@
 
   const state = {
     view: "home",
-    playMode: saved.playMode || "solo", // "solo" | "team"
+    playMode: saved.playMode || "team", // Default to exciting 2-Team Race mode!
     xp: saved.xp || 0,
     streak: 0,
     bestStreak: saved.bestStreak || 0,
@@ -108,13 +110,35 @@
     ),
     learnedCards: Array.isArray(saved.learnedCards) ? saved.learnedCards : [],
     teams: {
-      a: { name: (saved.teams && saved.teams.a && saved.teams.a.name) || "Team Tigers 🐯", score: 0 },
-      b: { name: (saved.teams && saved.teams.b && saved.teams.b.name) || "Team Dragons 🐲", score: 0 },
-      turn: "a"
+      a: {
+        name: (saved.teams && saved.teams.a && saved.teams.a.name) || "Team Tigers",
+        score: 0,
+        streak: 0,
+        mood: "idle",
+        bubble: "",
+        floatPts: ""
+      },
+      b: {
+        name: (saved.teams && saved.teams.b && saved.teams.b.name) || "Team Dragons",
+        score: 0,
+        streak: 0,
+        mood: "idle",
+        bubble: "",
+        floatPts: ""
+      },
+      turn: "a",
+      goalScore: (saved.teams && saved.teams.goalScore) || 100,
+      victoryShown: false
     },
-    modal: null, // null | "answers" | "teams"
+    soloCoach: {
+      mood: "idle",
+      msg: "Ready to master Unit 10? Let's go!"
+    },
+    modal: null, // null | "answers" | "teams" | "victory"
     stageState: null
   };
+
+  let moodTimer = null;
 
   function persist() {
     try {
@@ -128,7 +152,8 @@
           learnedCards: state.learnedCards,
           teams: {
             a: { name: state.teams.a.name },
-            b: { name: state.teams.b.name }
+            b: { name: state.teams.b.name },
+            goalScore: state.teams.goalScore
           }
         })
       );
@@ -160,6 +185,10 @@
       [copy[i], copy[j]] = [copy[j], copy[i]];
     }
     return copy;
+  }
+
+  function pickRandom(arr) {
+    return arr[Math.floor(Math.random() * arr.length)];
   }
 
   function capitalizeFirst(str) {
@@ -196,6 +225,20 @@
       .join("   /   ");
   }
 
+  function clearReactionLater() {
+    if (moodTimer) clearTimeout(moodTimer);
+    moodTimer = setTimeout(() => {
+      state.teams.a.mood = "idle";
+      state.teams.b.mood = "idle";
+      state.teams.a.bubble = "";
+      state.teams.b.bubble = "";
+      state.teams.a.floatPts = "";
+      state.teams.b.floatPts = "";
+      state.soloCoach.mood = "idle";
+      render();
+    }, 1700);
+  }
+
   function recordStageComplete(starsKey, correct, total) {
     const earned = computeStars(correct, total);
     if (starsKey && earned > (state.stageStars[starsKey] || 0)) {
@@ -203,7 +246,7 @@
     }
     persist();
     window.SoundFX.fanfare();
-    window.Confetti.burst(56);
+    window.Confetti.burst(60);
     return earned;
   }
 
@@ -213,16 +256,43 @@
       state.streak += 1;
       if (state.streak > state.bestStreak) state.bestStreak = state.streak;
       const bonus = Math.min((state.streak - 1) * 2, 10);
-      state.xp += base + bonus;
+      const pts = base + bonus;
+      state.xp += pts;
+      state.soloCoach.mood = "happy";
+      state.soloCoach.msg = state.streak >= 3 ? `🔥 ${state.streak} in a row! +${pts} XP!` : `${pickRandom(CHEER_LINES)} +${pts} XP`;
       persist();
-      return base + bonus;
+      clearReactionLater();
+      return pts;
     } else {
-      const active = state.teams.turn;
-      state.teams[active].score += base;
-      if (switchTeamAfter) {
-        state.teams.turn = active === "a" ? "b" : "a";
+      const activeKey = state.teams.turn;
+      const otherKey = activeKey === "a" ? "b" : "a";
+      const team = state.teams[activeKey];
+      team.streak += 1;
+      const streakBonus = team.streak >= 2 ? 5 : 0;
+      const pts = base + streakBonus;
+      team.score += pts;
+      team.mood = "happy";
+      team.bubble = team.streak >= 2 ? `🔥 x${team.streak} Streak!` : pickRandom(CHEER_LINES);
+      team.floatPts = `+${pts} PTS!`;
+      state.teams[otherKey].mood = "idle";
+      state.teams[otherKey].bubble = "";
+      state.teams[otherKey].floatPts = "";
+
+      if (team.score >= state.teams.goalScore && !state.teams.victoryShown) {
+        state.teams.victoryShown = true;
+        team.mood = "winner";
+        state.modal = "victory";
+        window.SoundFX.fanfare();
+        window.Confetti.burst(85);
+      } else {
+        window.Confetti.burst(20);
+        clearReactionLater();
       }
-      return base;
+
+      if (switchTeamAfter) {
+        state.teams.turn = otherKey;
+      }
+      return pts;
     }
   }
 
@@ -230,8 +300,20 @@
     window.SoundFX.wrong();
     if (state.playMode === "solo") {
       state.streak = 0;
-    } else if (switchTeamAfter) {
-      state.teams.turn = state.teams.turn === "a" ? "b" : "a";
+      state.soloCoach.mood = "oops";
+      state.soloCoach.msg = pickRandom(OOPS_LINES);
+      clearReactionLater();
+    } else {
+      const activeKey = state.teams.turn;
+      const team = state.teams[activeKey];
+      team.streak = 0;
+      team.mood = "oops";
+      team.bubble = pickRandom(OOPS_LINES);
+      team.floatPts = "";
+      clearReactionLater();
+      if (switchTeamAfter) {
+        state.teams.turn = activeKey === "a" ? "b" : "a";
+      }
     }
   }
 
@@ -262,7 +344,7 @@
       state.stageState = {
         index: 0,
         results: [],
-        phase: "decide", // decide | pickWord | fixWord | resolved
+        phase: "decide",
         wrongTapNote: "",
         selectedFix: null,
         typedFix: "",
@@ -352,7 +434,6 @@
 
   function buildBossStage() {
     const pool = [];
-
     DATA.ex1.slice(1).forEach((q) => {
       pool.push({
         typeLabel: "People Definition",
@@ -363,7 +444,6 @@
         options: shuffle(q.options)
       });
     });
-
     DATA.ex2
       .filter((q) => q.hasMistake && !q.isExample)
       .forEach((q) => {
@@ -376,7 +456,6 @@
           options: shuffle(q.options)
         });
       });
-
     [
       { prompt: "I ______ a short article on my blog every week.", answer: "post", options: ["post", "download", "menu", "site"], hint: "Verb: publish an article online." },
       { prompt: "I usually ______ a photo to go with the story.", answer: "upload", options: ["upload", "record", "search", "menu"], hint: "Verb: put a photo onto the internet." },
@@ -393,7 +472,6 @@
         options: shuffle(q.options)
       });
     });
-
     [
       { word: "board", ipa: "/ɔː/", options: ["/ɔː/", "/əʊ/", "/ɜː/", "/ɒ/"] },
       { word: "search", ipa: "/ɜː/", options: ["/ɜː/", "/ɑː/", "/e/", "/ɪ/"] },
@@ -424,14 +502,97 @@
     };
   }
 
-  // ---------- Header, Sidebar & Status Strip ----------
+  // ---------- Live 2-Team Animated Race Arena ----------
+
+  function renderRaceArena() {
+    const goal = state.teams.goalScore;
+    const pctA = Math.min(100, Math.round((state.teams.a.score / goal) * 100));
+    const pctB = Math.min(100, Math.round((state.teams.b.score / goal) * 100));
+    const runnerLeftA = Math.min(82, Math.max(2, pctA * 0.8));
+    const runnerLeftB = Math.min(82, Math.max(2, pctB * 0.8));
+
+    return `
+      <div class="race-arena" aria-label="2-Team Live Race Arena">
+        <div class="race-arena-top">
+          <div class="race-arena-title">
+            <span>🏁 Live 2-Team Race</span>
+            <span class="stage-badge">Goal: ${goal} pts</span>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+            <span class="desktop-shortcuts-hint">
+              <span><kbd>1</kbd>–<kbd>4</kbd> Pick</span>
+              <span><kbd>Enter</kbd> Next</span>
+              <span><kbd>Space</kbd> Audio</span>
+            </span>
+            <button class="btn btn-ghost btn-sm" data-action="open-teams">✏️ Teams &amp; Goal</button>
+            <button class="btn btn-coral btn-sm" data-action="open-victory">🏆 Crown Winner</button>
+            ${
+              state.view !== "home"
+                ? `<button class="btn btn-ghost btn-sm mobile-back-btn" data-action="go-home">← Map</button>`
+                : ""
+            }
+          </div>
+        </div>
+
+        <div class="race-lanes">
+          <button class="race-lane team-a ${state.teams.turn === "a" ? "active-turn" : ""}" data-action="set-turn" data-team="a" title="Click to give Team 1 the turn">
+            <div class="lane-header">
+              <span class="lane-name">
+                <span>${esc(state.teams.a.name)}</span>
+                ${state.teams.turn === "a" ? `<span class="turn-tag">Your Turn</span>` : ""}
+                ${state.teams.a.streak >= 2 ? `<span class="lane-streak">🔥 x${state.teams.a.streak}</span>` : ""}
+              </span>
+              <span class="lane-score-box" style="color:var(--team-a);">
+                <span>${state.teams.a.score}</span>
+                <span class="lane-goal-small">/ ${goal}</span>
+              </span>
+            </div>
+            <div class="track-road">
+              <div class="track-progress-fill" style="width:${pctA}%;"></div>
+              <div class="track-runner" style="left:${runnerLeftA}%;">
+                ${state.teams.a.floatPts ? `<span class="runner-float-pts">${esc(state.teams.a.floatPts)}</span>` : ""}
+                ${state.teams.a.bubble ? `<span class="runner-bubble">${esc(state.teams.a.bubble)}</span>` : ""}
+                ${ART.tiger(state.teams.a.mood, 44)}
+              </div>
+              <span class="track-finish-flag">🏁</span>
+            </div>
+          </button>
+
+          <button class="race-lane team-b ${state.teams.turn === "b" ? "active-turn" : ""}" data-action="set-turn" data-team="b" title="Click to give Team 2 the turn">
+            <div class="lane-header">
+              <span class="lane-name">
+                <span>${esc(state.teams.b.name)}</span>
+                ${state.teams.turn === "b" ? `<span class="turn-tag">Your Turn</span>` : ""}
+                ${state.teams.b.streak >= 2 ? `<span class="lane-streak">🔥 x${state.teams.b.streak}</span>` : ""}
+              </span>
+              <span class="lane-score-box" style="color:var(--team-b);">
+                <span>${state.teams.b.score}</span>
+                <span class="lane-goal-small">/ ${goal}</span>
+              </span>
+            </div>
+            <div class="track-road">
+              <div class="track-progress-fill" style="width:${pctB}%;"></div>
+              <div class="track-runner" style="left:${runnerLeftB}%;">
+                ${state.teams.b.floatPts ? `<span class="runner-float-pts">${esc(state.teams.b.floatPts)}</span>` : ""}
+                ${state.teams.b.bubble ? `<span class="runner-bubble">${esc(state.teams.b.bubble)}</span>` : ""}
+                ${ART.dragon(state.teams.b.mood, 44)}
+              </div>
+              <span class="track-finish-flag">🏁</span>
+            </div>
+          </button>
+        </div>
+      </div>
+    `;
+  }
+
+  // ---------- Header & Sidebar ----------
 
   function renderHeader() {
     const muted = window.SoundFX.isMuted();
     return `
       <header class="app-header">
         <div class="header-inner">
-          <button class="brand" data-action="go-home" aria-label="Go to Home Map">
+          <button class="brand" data-action="go-home" aria-label="Go to Overview">
             <span class="brand-mark">🎮</span>
             <span>
               <div class="brand-title">Play2Learn · Unit 10</div>
@@ -443,11 +604,11 @@
             <span class="level-pill">🎓 Cambridge Level 3</span>
 
             <div class="segmented" role="group" aria-label="Game Mode">
+              <button class="${state.playMode === "team" ? "active" : ""}" data-action="set-mode" data-mode="team">
+                🏆 2 Teams Race
+              </button>
               <button class="${state.playMode === "solo" ? "active" : ""}" data-action="set-mode" data-mode="solo">
                 👤 Solo
-              </button>
-              <button class="${state.playMode === "team" ? "active" : ""}" data-action="set-mode" data-mode="team">
-                🏆 2 Teams
               </button>
             </div>
 
@@ -463,8 +624,9 @@
 
         <div class="status-strip">
           ${
-            state.playMode === "solo"
-              ? `
+            state.playMode === "team"
+              ? renderRaceArena()
+              : `
               <div class="solo-stats">
                 <span class="stat-chip stars">⭐ ${totalStars()} / ${maxTotalStars()} Stars</span>
                 <span class="stat-chip">⚡ ${state.xp} XP</span>
@@ -482,34 +644,6 @@
                     ? `<button class="btn btn-ghost btn-sm mobile-back-btn" data-action="go-home">← Lesson Map</button>`
                     : ""
                 }
-              </div>
-            `
-              : `
-              <div class="team-board">
-                <div class="team-cards">
-                  <button class="team-pill team-a ${state.teams.turn === "a" ? "active-turn" : ""}" data-action="set-turn" data-team="a" title="Click to make it this team's turn">
-                    <span class="team-name-row">
-                      <span>${esc(state.teams.a.name)}</span>
-                      ${state.teams.turn === "a" ? `<span class="turn-tag">Your Turn</span>` : ""}
-                    </span>
-                    <span class="team-score">${state.teams.a.score}</span>
-                  </button>
-                  <button class="team-pill team-b ${state.teams.turn === "b" ? "active-turn" : ""}" data-action="set-turn" data-team="b" title="Click to make it this team's turn">
-                    <span class="team-name-row">
-                      <span>${esc(state.teams.b.name)}</span>
-                      ${state.teams.turn === "b" ? `<span class="turn-tag">Your Turn</span>` : ""}
-                    </span>
-                    <span class="team-score">${state.teams.b.score}</span>
-                  </button>
-                </div>
-                <div style="display:flex;gap:8px;flex-wrap:wrap;">
-                  <button class="btn btn-ghost btn-sm" data-action="open-teams">✏️ Teams / Reset</button>
-                  ${
-                    state.view !== "home"
-                      ? `<button class="btn btn-ghost btn-sm mobile-back-btn" data-action="go-home">← Map</button>`
-                      : ""
-                  }
-                </div>
               </div>
             `
           }
@@ -550,11 +684,19 @@
 
         <div class="sidebar-progress">
           <div class="sidebar-progress-label">
-            <span>Unit Progress</span>
+            <span>Unit Mastery</span>
             <span>${pct}%</span>
           </div>
           <div class="progress-bar-track" style="margin-bottom:0;height:10px;">
             <div class="progress-bar-fill" style="width:${pct}%"></div>
+          </div>
+        </div>
+
+        <div class="sidebar-coach">
+          ${ART.owl(state.soloCoach.mood, 48)}
+          <div class="sidebar-coach-text">
+            <strong>Coach Ollie</strong>
+            <span>${esc(state.soloCoach.msg)}</span>
           </div>
         </div>
       </aside>
@@ -571,52 +713,39 @@
           <div class="hero-eyebrow">📘 ${esc(DATA.meta.book)} · ${esc(DATA.meta.unit)}</div>
           <h1>People &amp; Tech Quest</h1>
           <p>
-            An interactive English teaching and practice game aligned with
-            <strong>Cambridge Prepare Second Edition Level 3 — Unit 10 Vocabulary: Plus</strong>.
-            Practise people words, internet verbs, word order, vowel sounds, and live dialogue in
-            <strong>Solo</strong> or <strong>2-Team Classroom Battle</strong> mode.
+            Race your animated mascots across all 6 activities of
+            <strong>Cambridge Prepare Second Edition Level 3 — Unit 10 Vocabulary: Plus</strong>!
+            Compete head-to-head in <strong>2-Team Race Mode</strong> (Tiger Spark vs. Dragon Dash)
+            or collect all ${maxTotalStars()} stars in <strong>Solo Mode</strong>.
           </p>
           <div class="hero-actions">
-            <button class="btn btn-primary" data-action="open-stage" data-stage="flashcards">
-              🃏 Start Vocabulary Lab
+            <button class="btn btn-coral" data-action="start-battle">
+              🏁 Start 2-Team Battle!
             </button>
-            <button class="btn btn-coral" data-action="open-stage" data-stage="ex1">
-              🚀 Play Exercise 1
+            <button class="btn btn-primary" data-action="open-stage" data-stage="flashcards">
+              🃏 Vocabulary Lab
             </button>
             <button class="btn btn-ghost" data-action="open-stage" data-stage="boss">
-              🏆 Boss Blitz Review
+              🏆 Boss Blitz Showdown
             </button>
           </div>
         </div>
 
         <div class="hero-progress-card">
+          ${ART.heroScene()}
           <div class="progress-row">
-            <span>Unit 10 Mastery</span>
+            <span>Unit 10 Stars</span>
             <span>${pct}% (${totalStars()}/${maxTotalStars()} ⭐)</span>
           </div>
-          <div class="progress-bar-track">
+          <div class="progress-bar-track" style="margin-bottom:0;">
             <div class="progress-bar-fill" style="width:${pct}%"></div>
-          </div>
-          <div class="level-guide">
-            <div class="level-guide-item">
-              <span>🎓</span>
-              <div><strong>Cambridge Level 3:</strong> Covers all 6 worksheet exercises with British English audio.</div>
-            </div>
-            <div class="level-guide-item">
-              <span>🖥️</span>
-              <div><strong>Desktop &amp; Board Ready:</strong> Use the left sidebar and keyboard shortcuts (<kbd>1</kbd>–<kbd>4</kbd>, <kbd>Enter</kbd>, <kbd>Space</kbd>).</div>
-            </div>
-            <div class="level-guide-item">
-              <span>🏆</span>
-              <div><strong>2-Team Classroom Mode:</strong> Switch turns and score points live on screen!</div>
-            </div>
           </div>
         </div>
       </section>
 
       <div class="section-heading">
         <h2>All 6 Lesson Activities &amp; Showdown</h2>
-        <span>Select any activity to begin</span>
+        <span>Every correct answer pushes your mascot closer to the finish line!</span>
       </div>
 
       <div class="stage-grid">
@@ -763,11 +892,7 @@
             </div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;">
               <button class="speak-btn" data-action="speak" data-text="${esc(q.clue)}">🔊 Listen</button>
-              ${
-                !ss.answered
-                  ? `<button class="btn btn-ghost btn-sm" data-action="ex1-hint">💡 Hint</button>`
-                  : ""
-              }
+              ${!ss.answered ? `<button class="btn btn-ghost btn-sm" data-action="ex1-hint">💡 Hint</button>` : ""}
               ${
                 !ss.answered
                   ? `<button class="btn btn-ghost btn-sm" data-action="ex1-toggle-typing">
@@ -892,6 +1017,7 @@
           <div class="question-meta">
             <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
               <span class="q-badge">Item #${q.id}</span>
+              ${ART.bugBadge(ss.phase === "resolved" && ss.lastCorrect)}
               ${q.isExample ? `<span class="q-badge example">✨ Example (penfriends → guests)</span>` : ""}
               ${
                 ss.phase === "pickWord"
@@ -906,11 +1032,7 @@
             </div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;">
               <button class="speak-btn" data-action="speak" data-text="${esc(q.sentence)}">🔊 Listen</button>
-              ${
-                ss.phase !== "resolved"
-                  ? `<button class="btn btn-ghost btn-sm" data-action="ex2-hint">💡 Hint</button>`
-                  : ""
-              }
+              ${ss.phase !== "resolved" ? `<button class="btn btn-ghost btn-sm" data-action="ex2-hint">💡 Hint</button>` : ""}
               ${
                 ss.phase === "fixWord"
                   ? `<button class="btn btn-ghost btn-sm" data-action="ex2-toggle-typing">
@@ -1040,7 +1162,7 @@
     `;
   }
 
-  // ---------- Stage 3: Ex 3 Blog Builder (Desktop 2-Column) ----------
+  // ---------- Stage 3: Ex 3 Blog Builder ----------
 
   function renderEx3() {
     const ss = state.stageState;
@@ -1219,20 +1341,17 @@
               <span class="q-badge">Item #${q.id} (Ends with "${q.punctuation}")</span>
               ${q.isExample ? `<span class="q-badge example">✨ Worksheet Example</span>` : ""}
             </div>
-            ${
-              !ss.answered
-                ? `<button class="btn btn-ghost btn-sm" data-action="ex4-hint">💡 Place Next Word</button>`
-                : ""
-            }
+            ${!ss.answered ? `<button class="btn btn-ghost btn-sm" data-action="ex4-hint">💡 Place Next Word</button>` : ""}
           </div>
 
           ${ss.showHint ? `<div class="hint-box">💡 Structure tip: ${esc(q.hint)}</div>` : ""}
         </div>
 
         <div style="font-weight:800;font-size:0.9rem;color:var(--ink-soft);margin-bottom:8px;">
-          🚂 Your Sentence (click a tile to send it back to the tray):
+          <span class="train-chug">🚂</span> Word Train Track (click a placed tile to send it back):
         </div>
         <div class="sentence-track">
+          <span class="train-chug" aria-hidden="true">🚂</span>
           ${
             ss.placed.length
               ? ss.placed
@@ -1303,7 +1422,7 @@
     `;
   }
 
-  // ---------- Stage 5: Ex 5 Pronunciation Vowel Sounds (Desktop 2-Column) ----------
+  // ---------- Stage 5: Ex 5 Pronunciation Vowel Sounds ----------
 
   function renderEx5() {
     const ss = state.stageState;
@@ -1341,8 +1460,9 @@
 
         <div class="desktop-split-sound">
           <div class="sound-active-card sticky-panel">
-            <div style="font-family:var(--font-display);font-weight:700;font-size:1.06rem;margin-bottom:8px;">
-              1. Pick &amp; listen to a word
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+              <strong style="font-family:var(--font-display);font-size:1.06rem;">1. Pick &amp; listen to a word</strong>
+              ${ART.soundWaves()}
             </div>
             ${
               activeObj
@@ -1432,7 +1552,7 @@
     `;
   }
 
-  // ---------- Stage 6: Ex 6 Chat Quest (Desktop 2-Column) ----------
+  // ---------- Stage 6: Ex 6 Chat Quest ----------
 
   function renderEx6() {
     const ss = state.stageState;
@@ -1472,7 +1592,7 @@
                 const sp = DATA.ex6.speakers[line.speaker];
                 return `
                   <div class="chat-row ${sp.side === "right" ? "right" : ""} ${ss.speakingLine === lineIdx ? "speaking" : ""}">
-                    <div class="chat-avatar">${sp.avatar}</div>
+                    ${ART.avatar(line.speaker)}
                     <div class="chat-bubble">
                       <div class="chat-speaker">${esc(sp.name)}</div>
                       <div>
@@ -1648,7 +1768,7 @@
             <span class="stage-icon">🏆</span>
             <div>
               <h2>Boss Blitz: Unit 10 Showdown</h2>
-              <p>Mixed quick-fire review covering all 6 exercises — perfect for class teams!</p>
+              <p>Mixed quick-fire showdown covering all 6 exercises — perfect for 2-team battles!</p>
             </div>
           </div>
           <span class="stage-badge">Question ${ss.index + 1} / ${ss.questions.length}</span>
@@ -1661,11 +1781,7 @@
             <span class="q-badge example">⚡ ${esc(q.typeLabel)}</span>
             <div style="display:flex;gap:8px;flex-wrap:wrap;">
               <button class="speak-btn" data-action="speak" data-text="${esc(q.speakText)}">🔊 Listen</button>
-              ${
-                !ss.answered
-                  ? `<button class="btn btn-ghost btn-sm" data-action="boss-hint">💡 Hint</button>`
-                  : ""
-              }
+              ${!ss.answered ? `<button class="btn btn-ghost btn-sm" data-action="boss-hint">💡 Hint</button>` : ""}
             </div>
           </div>
           <div class="clue-text">${esc(q.prompt)}</div>
@@ -1733,7 +1849,7 @@
     const teamSummary =
       state.playMode === "team"
         ? `<p style="font-size:1.06rem;color:var(--ink);">
-            Live Score: <strong style="color:var(--team-a);">${esc(state.teams.a.name)}: ${state.teams.a.score}</strong>
+            Live Race Score: <strong style="color:var(--team-a);">${esc(state.teams.a.name)}: ${state.teams.a.score}</strong>
             — <strong style="color:var(--team-b);">${esc(state.teams.b.name)}: ${state.teams.b.score}</strong>
           </p>`
         : "";
@@ -1741,7 +1857,9 @@
     return `
       <section class="stage-shell">
         <div class="summary-card">
-          <div class="summary-trophy">${stars === 3 ? "🏆" : stars === 2 ? "🌟" : "👏"}</div>
+          <div style="display:flex;justify-content:center;gap:16px;margin-bottom:10px;">
+            ${state.playMode === "team" ? `${ART.tiger("happy", 64)}${ART.dragon("happy", 64)}` : ART.owl("happy", 68)}
+          </div>
           <h3>${esc(title)}</h3>
           <div class="summary-stars">${starsHTML(stars)}</div>
           <p>
@@ -1751,6 +1869,11 @@
           ${teamSummary}
           <div class="summary-actions">
             <button class="btn btn-ghost" data-action="open-stage" data-stage="${replayStage}">↺ Replay Stage</button>
+            ${
+              state.playMode === "team"
+                ? `<button class="btn btn-coral" data-action="open-victory">🏆 Crown Winner</button>`
+                : ""
+            }
             <button class="btn btn-primary" data-action="${nextStage === "home" ? "go-home" : "open-stage"}" data-stage="${nextStage}">
               ${esc(nextLabel)}
             </button>
@@ -1762,6 +1885,56 @@
 
   function renderModal() {
     if (!state.modal) return "";
+
+    if (state.modal === "victory") {
+      const a = state.teams.a;
+      const b = state.teams.b;
+      const isTie = a.score === b.score;
+      const aWins = a.score > b.score;
+      const headline = isTie
+        ? "It's a Super Tie! 🤝"
+        : `${aWins ? a.name : b.name} Wins the Race! 🏆`;
+
+      return `
+        <div class="modal-backdrop" data-action="close-modal-backdrop">
+          <div class="modal-card" role="dialog" aria-modal="true" aria-label="Victory Ceremony" style="text-align:center;">
+            <div class="modal-head">
+              <h3>🎉 Championship Podium</h3>
+              <button class="btn btn-ghost btn-sm" data-action="close-modal">Close ✕</button>
+            </div>
+
+            <div class="podium-stage">
+              <div class="podium-slot">
+                ${ART.tiger(aWins || isTie ? "winner" : "happy", 76)}
+                <div class="podium-block ${aWins || isTie ? "first" : "second"}">
+                  <div>${aWins || isTie ? "🥇 1st" : "🥈 2nd"}</div>
+                  <div style="font-size:0.9rem;">${esc(a.name)}</div>
+                  <div style="font-size:1.35rem;">${a.score} pts</div>
+                </div>
+              </div>
+
+              <div class="podium-slot">
+                ${ART.dragon(!aWins || isTie ? "winner" : "happy", 76)}
+                <div class="podium-block ${!aWins || isTie ? "first" : "second"}">
+                  <div>${!aWins || isTie ? "🥇 1st" : "🥈 2nd"}</div>
+                  <div style="font-size:0.9rem;">${esc(b.name)}</div>
+                  <div style="font-size:1.35rem;">${b.score} pts</div>
+                </div>
+              </div>
+            </div>
+
+            <h3 style="font-family:var(--font-display);font-size:1.6rem;margin:0 0 8px;">${esc(headline)}</h3>
+            <p style="color:var(--ink-soft);font-weight:600;margin:0 0 20px;">
+              Amazing teamwork across Cambridge Prepare Level 3 · Unit 10!
+            </p>
+            <div class="summary-actions">
+              <button class="btn btn-ghost" data-action="reset-team-scores">↺ Start New Race (0 - 0)</button>
+              <button class="btn btn-primary" data-action="close-modal">Keep Playing →</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
 
     if (state.modal === "answers") {
       return `
@@ -1860,23 +2033,39 @@
     if (state.modal === "teams") {
       return `
         <div class="modal-backdrop" data-action="close-modal-backdrop">
-          <div class="modal-card" role="dialog" aria-modal="true" aria-label="Team Settings">
+          <div class="modal-card" role="dialog" aria-modal="true" aria-label="Team Race Settings">
             <div class="modal-head">
-              <h3>🏆 2-Team Battle Settings</h3>
+              <h3>🏁 2-Team Race Settings</h3>
               <button class="btn btn-ghost btn-sm" data-action="close-modal">Close ✕</button>
             </div>
             <form data-form="team-settings" style="display:grid;gap:14px;">
-              <div>
-                <label style="display:block;font-weight:800;margin-bottom:6px;color:var(--team-a);">Team 1 (Red)</label>
-                <input type="text" class="text-input" style="width:100%;" id="team-a-name" value="${esc(state.teams.a.name)}" maxlength="24" />
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+                <div>
+                  <label style="display:block;font-weight:800;margin-bottom:6px;color:var(--team-a);">Team 1 (Tiger Spark)</label>
+                  <input type="text" class="text-input" style="width:100%;" id="team-a-name" value="${esc(state.teams.a.name)}" maxlength="22" />
+                </div>
+                <div>
+                  <label style="display:block;font-weight:800;margin-bottom:6px;color:var(--team-b);">Team 2 (Dragon Dash)</label>
+                  <input type="text" class="text-input" style="width:100%;" id="team-b-name" value="${esc(state.teams.b.name)}" maxlength="22" />
+                </div>
               </div>
               <div>
-                <label style="display:block;font-weight:800;margin-bottom:6px;color:var(--team-b);">Team 2 (Blue)</label>
-                <input type="text" class="text-input" style="width:100%;" id="team-b-name" value="${esc(state.teams.b.name)}" maxlength="24" />
+                <label style="display:block;font-weight:800;margin-bottom:6px;">Race Finish Goal (Points to Win)</label>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                  ${[60, 100, 150]
+                    .map(
+                      (g) => `
+                    <button type="button" class="btn btn-sm ${state.teams.goalScore === g ? "btn-primary" : "btn-ghost"}" data-action="set-goal" data-goal="${g}">
+                      🏁 ${g} pts
+                    </button>
+                  `
+                    )
+                    .join("")}
+                </div>
               </div>
               <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;margin-top:6px;">
-                <button type="button" class="btn btn-ghost" data-action="reset-team-scores">↺ Reset Scores (0 - 0)</button>
-                <button type="submit" class="btn btn-primary">Save Teams ✓</button>
+                <button type="button" class="btn btn-ghost" data-action="reset-team-scores">↺ Reset Race (0 - 0)</button>
+                <button type="submit" class="btn btn-primary">Save Settings ✓</button>
               </div>
             </form>
           </div>
@@ -1913,7 +2102,7 @@
       </div>
       <footer class="app-footer">
         <span>Play2Learn · Cambridge Prepare Second Edition Level 3 · Unit 10 Vocabulary: Plus</span>
-        <span>Desktop, Smartboard &amp; Mobile Friendly · GitHub Pages</span>
+        <span>Animated 2-Team Race Arena · Desktop, Smartboard &amp; Mobile Ready</span>
       </footer>
       ${renderModal()}
     `;
@@ -1941,11 +2130,9 @@
     }
 
     if (inInput || state.modal) return;
-
     const ss = state.stageState;
     if (!ss) return;
 
-    // Space replays current question audio
     if (e.code === "Space") {
       const speakBtn = document.querySelector(".main-content .speak-btn");
       if (speakBtn) {
@@ -1955,7 +2142,6 @@
       return;
     }
 
-    // Enter advances to Next when resolved
     if (e.key === "Enter") {
       if (state.view === "ex1" && ss.answered) {
         e.preventDefault();
@@ -1973,7 +2159,6 @@
       return;
     }
 
-    // 1-4 selects choice options
     const num = Number(e.key);
     if (num >= 1 && num <= 4) {
       const idx = num - 1;
@@ -2009,10 +2194,7 @@
     if (!target) return;
 
     const action = target.dataset.action;
-
-    if (action === "speak" || action === "fc-learn") {
-      e.stopPropagation();
-    }
+    if (action === "speak" || action === "fc-learn") e.stopPropagation();
 
     if (action === "close-modal-backdrop") {
       if (e.target === target) {
@@ -2032,6 +2214,12 @@
         window.scrollTo(0, 0);
         break;
 
+      case "start-battle":
+        state.playMode = "team";
+        persist();
+        openStage("ex1");
+        break;
+
       case "set-mode":
         window.SoundFX.click();
         state.playMode = target.dataset.mode;
@@ -2042,6 +2230,13 @@
       case "set-turn":
         window.SoundFX.click();
         state.teams.turn = target.dataset.team;
+        render();
+        break;
+
+      case "set-goal":
+        window.SoundFX.click();
+        state.teams.goalScore = Number(target.dataset.goal) || 100;
+        persist();
         render();
         break;
 
@@ -2062,6 +2257,13 @@
         render();
         break;
 
+      case "open-victory":
+        window.SoundFX.fanfare();
+        window.Confetti.burst(75);
+        state.modal = "victory";
+        render();
+        break;
+
       case "close-modal":
         window.SoundFX.click();
         state.modal = null;
@@ -2072,7 +2274,14 @@
         window.SoundFX.click();
         state.teams.a.score = 0;
         state.teams.b.score = 0;
+        state.teams.a.streak = 0;
+        state.teams.b.streak = 0;
+        state.teams.a.mood = "idle";
+        state.teams.b.mood = "idle";
+        state.teams.a.bubble = "";
+        state.teams.b.bubble = "";
         state.teams.turn = "a";
+        state.teams.victoryShown = false;
         state.modal = null;
         render();
         break;
@@ -2085,7 +2294,6 @@
         window.SoundFX.speak(target.dataset.text, { rate: 0.94 });
         break;
 
-      // Flashcards
       case "fc-filter":
         window.SoundFX.click();
         state.stageState.filter = target.dataset.filter;
@@ -2109,7 +2317,6 @@
         break;
       }
 
-      // Ex 1
       case "ex1-hint":
         window.SoundFX.click();
         state.stageState.showHint = true;
@@ -2130,7 +2337,6 @@
         advanceEx1();
         break;
 
-      // Ex 2
       case "ex2-hint":
         window.SoundFX.click();
         state.stageState.showHint = true;
@@ -2159,7 +2365,6 @@
         advanceEx2();
         break;
 
-      // Ex 3
       case "ex3-select-blank": {
         window.SoundFX.click();
         const bId = Number(target.dataset.blank);
@@ -2210,25 +2415,21 @@
         render();
         break;
 
-      // Ex 4
       case "ex4-place": {
         window.SoundFX.click();
         const ss = state.stageState;
         const id = Number(target.dataset.id);
         const item = ss.trays[ss.index].find((x) => x.id === id);
-        if (item && !ss.placed.some((p) => p.id === id)) {
-          ss.placed.push(item);
-        }
+        if (item && !ss.placed.some((p) => p.id === id)) ss.placed.push(item);
         render();
         break;
       }
 
-      case "ex4-remove": {
+      case "ex4-remove":
         window.SoundFX.click();
         state.stageState.placed.splice(Number(target.dataset.pos), 1);
         render();
         break;
-      }
 
       case "ex4-clear":
         window.SoundFX.click();
@@ -2248,7 +2449,6 @@
         advanceEx4();
         break;
 
-      // Ex 5
       case "ex5-select": {
         const word = target.dataset.word;
         state.stageState.selectedWord = word;
@@ -2262,7 +2462,6 @@
         handleEx5Drop(target.dataset.bucket);
         break;
 
-      // Ex 6
       case "ex6-toggle-typing":
         window.SoundFX.click();
         state.stageState.typingMode = !state.stageState.typingMode;
@@ -2328,7 +2527,6 @@
         break;
       }
 
-      // Boss
       case "boss-hint":
         window.SoundFX.click();
         state.stageState.showHint = true;
@@ -2379,8 +2577,8 @@
       if (!val) return;
       handleEx2Fix(val);
     } else if (type === "team-settings") {
-      const aName = (document.getElementById("team-a-name").value || "").trim() || "Team 1";
-      const bName = (document.getElementById("team-b-name").value || "").trim() || "Team 2";
+      const aName = (document.getElementById("team-a-name").value || "").trim() || "Team Tigers";
+      const bName = (document.getElementById("team-b-name").value || "").trim() || "Team Dragons";
       state.teams.a.name = aName;
       state.teams.b.name = bName;
       state.modal = null;
@@ -2539,7 +2737,6 @@
     const q = DATA.ex4[ss.index];
     window.SoundFX.click();
     ss.showHint = true;
-
     const nextPos = ss.placed.length;
     if (nextPos < q.answerOrder.length) {
       const targetText = q.answerOrder[nextPos];
