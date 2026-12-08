@@ -2006,9 +2006,9 @@ kbd {
 
 .runner-bubble {
   position: absolute;
-  bottom: 42px;
-  left: 50%;
-  transform: translateX(-50%);
+  top: 50%;
+  left: 46px;
+  transform: translateY(-50%);
   white-space: nowrap;
   padding: 2px 9px;
   border-radius: var(--radius-pill);
