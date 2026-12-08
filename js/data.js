@@ -1,14 +1,14 @@
 /**
- * Curriculum Data for Cambridge Prepare 2nd Edition Level 3 — Unit 10 Vocabulary: Plus
- * Covers: People words, Internet & Tech verbs/nouns, Vowel sounds pronunciation, and Dialogue.
+ * Curriculum Data — Cambridge Prepare Second Edition Level 3
+ * Unit 10 Vocabulary: Plus (100% English UI & Pedagogical Content)
  */
 
 window.UNIT10_DATA = {
   meta: {
-    book: "Prepare 2nd Edition · Level 3",
+    book: "Cambridge Prepare · Level 3",
     unit: "Unit 10 · Vocabulary: Plus",
     title: "People & Tech Quest",
-    subtitle: "Học từ vựng & phát âm Unit 10 qua 6 thử thách tương tác"
+    subtitle: "Interactive vocabulary, grammar & pronunciation game for Cambridge Level 3"
   },
 
   flashcards: [
@@ -19,8 +19,7 @@ window.UNIT10_DATA = {
       ipa: "/ˈrel.ə.tɪv/",
       category: "people",
       icon: "👨‍👩‍👧‍👦",
-      enDef: "A member of your family.",
-      viMeaning: "họ hàng, người thân trong gia đình",
+      enDef: "A member of your family, such as an aunt, uncle, or cousin.",
       example: "We always spend Christmas with our relatives."
     },
     {
@@ -29,8 +28,7 @@ window.UNIT10_DATA = {
       ipa: "/ˈklɑːs.meɪt/",
       category: "people",
       icon: "🎒",
-      enDef: "Someone who is in the same class as you at school.",
-      viMeaning: "bạn cùng lớp",
+      enDef: "Someone who studies in the same class as you at school.",
       example: "I have a classmate at school called Will."
     },
     {
@@ -39,8 +37,7 @@ window.UNIT10_DATA = {
       ipa: "/ˈpen.frend/",
       category: "people",
       icon: "✉️",
-      enDef: "A friend in another place who you write letters or emails to.",
-      viMeaning: "bạn qua thư",
+      enDef: "A friend in another town or country who you write letters or emails to.",
       example: "Sarah has a penfriend who lives in France."
     },
     {
@@ -50,7 +47,6 @@ window.UNIT10_DATA = {
       category: "people",
       icon: "🪪",
       enDef: "Someone who belongs to a group, team, or club.",
-      viMeaning: "thành viên (câu lạc bộ, nhóm)",
       example: "I'm a member of the Vertical Club."
     },
     {
@@ -60,7 +56,6 @@ window.UNIT10_DATA = {
       category: "people",
       icon: "🕰️",
       enDef: "A friend you first met a long time ago.",
-      viMeaning: "bạn cũ (quen biết từ lâu)",
       example: "I met an old friend from primary school yesterday."
     },
     {
@@ -69,8 +64,7 @@ window.UNIT10_DATA = {
       ipa: "/ˈkɒn.tækt/",
       category: "people",
       icon: "📱",
-      enDef: "A person whose name, number or address is saved in your phone or social media.",
-      viMeaning: "người liên hệ (trong danh bạ / mạng xã hội)",
+      enDef: "A person whose name, phone number, or address is saved in your phone or on social media.",
       example: "I have over 100 contacts on social media."
     },
     {
@@ -80,7 +74,6 @@ window.UNIT10_DATA = {
       category: "people",
       icon: "🏡",
       enDef: "Someone who lives very near you, often next door.",
-      viMeaning: "hàng xóm",
       example: "Jack lives next door, so he's my neighbour."
     },
     {
@@ -89,8 +82,7 @@ window.UNIT10_DATA = {
       ipa: "/ɡest/",
       category: "people",
       icon: "🛎️",
-      enDef: "Someone who is staying at your home or invited to an event.",
-      viMeaning: "khách (đến chơi, ở lại nhà)",
+      enDef: "Someone who is staying at your home or invited to a party or event.",
       example: "We have some guests staying with us this weekend."
     },
     {
@@ -99,8 +91,7 @@ window.UNIT10_DATA = {
       ipa: "/kləʊs frend/",
       category: "people",
       icon: "💛",
-      enDef: "A friend you know very well and like very much.",
-      viMeaning: "bạn thân thiết",
+      enDef: "A friend you know very well and care about a lot.",
       example: "I got an email today from a close friend in Spain."
     },
     {
@@ -110,7 +101,6 @@ window.UNIT10_DATA = {
       category: "people",
       icon: "🌟",
       enDef: "Your favourite friend — the closest one of all.",
-      viMeaning: "bạn thân nhất",
       example: "I have a lot of friends, but my best friend is Sophie."
     },
 
@@ -121,8 +111,7 @@ window.UNIT10_DATA = {
       ipa: "/blɒɡ/",
       category: "tech",
       icon: "📝",
-      enDef: "A website where someone regularly writes articles or stories.",
-      viMeaning: "trang nhật ký trực tuyến (blog)",
+      enDef: "A website where someone regularly writes articles, diaries, or stories.",
       example: "Did you read Harry's blog about his holiday?"
     },
     {
@@ -131,8 +120,7 @@ window.UNIT10_DATA = {
       ipa: "/pəʊst/",
       category: "tech",
       icon: "📮",
-      enDef: "To put an article, message, or photo onto a website or blog.",
-      viMeaning: "đăng bài (lên mạng / blog)",
+      enDef: "To publish an article, message, or photo on a website or blog.",
       example: "I post a short article every week."
     },
     {
@@ -141,8 +129,7 @@ window.UNIT10_DATA = {
       ipa: "/ˌʌpˈləʊd/",
       category: "tech",
       icon: "☁️",
-      enDef: "To copy a file or photo from your device onto the internet.",
-      viMeaning: "tải lên (ảnh, tệp lên mạng)",
+      enDef: "To copy a file, photo, or video from your device onto the internet.",
       example: "I usually upload a photo to go with the story."
     },
     {
@@ -151,8 +138,7 @@ window.UNIT10_DATA = {
       ipa: "/ˌdaʊnˈləʊd/",
       category: "tech",
       icon: "⬇️",
-      enDef: "To copy files, music, or apps from the internet to your device.",
-      viMeaning: "tải xuống (nhạc, tệp về máy)",
+      enDef: "To copy files, music, or apps from the internet onto your computer or phone.",
       example: "We download free songs from a website."
     },
     {
@@ -161,8 +147,7 @@ window.UNIT10_DATA = {
       ipa: "/lɪŋk/",
       category: "tech",
       icon: "🔗",
-      enDef: "A clickable web address that takes you to another website.",
-      viMeaning: "đường dẫn liên kết (link)",
+      enDef: "A clickable web address that takes you to another page or website.",
       example: "Can you send me the link to his blog?"
     },
     {
@@ -172,7 +157,6 @@ window.UNIT10_DATA = {
       category: "tech",
       icon: "🔎",
       enDef: "To look for information online using a computer or phone.",
-      viMeaning: "tìm kiếm (thông tin trên mạng)",
       example: "People can search for more information if they want."
     },
     {
@@ -182,7 +166,6 @@ window.UNIT10_DATA = {
       category: "tech",
       icon: "🎙️",
       enDef: "To store sounds, a voice message, or video electronically.",
-      viMeaning: "ghi âm, quay video",
       example: "This week I want to record a voice message."
     },
     {
@@ -191,8 +174,7 @@ window.UNIT10_DATA = {
       ipa: "/seɪv/",
       category: "tech",
       icon: "💾",
-      enDef: "To keep a document or website address on your computer so you don't lose it.",
-      viMeaning: "lưu lại (tài liệu, địa chỉ web)",
+      enDef: "To keep a document or website address on your computer so you do not lose it.",
       example: "Don't forget to save your document."
     },
     {
@@ -202,7 +184,6 @@ window.UNIT10_DATA = {
       category: "tech",
       icon: "📋",
       enDef: "A list of options you can choose from on a website or app.",
-      viMeaning: "bảng chọn (menu trên web / ứng dụng)",
       example: "Go to the menu to see all the options."
     },
     {
@@ -212,7 +193,6 @@ window.UNIT10_DATA = {
       category: "tech",
       icon: "🌐",
       enDef: "Short for website — a place on the internet with pages of information.",
-      viMeaning: "trang web (website)",
       example: "Save this address and you can find my site later."
     },
     {
@@ -222,7 +202,6 @@ window.UNIT10_DATA = {
       category: "tech",
       icon: "💬",
       enDef: "An online place where people can start chats and leave messages.",
-      viMeaning: "diễn đàn / bảng tin trò chuyện",
       example: "Let's start a chat on the message board."
     },
     {
@@ -232,7 +211,6 @@ window.UNIT10_DATA = {
       category: "tech",
       icon: "🧪",
       enDef: "Careful study to find out new facts or information about a topic.",
-      viMeaning: "nghiên cứu, tìm hiểu thông tin",
       example: "I'll do some research on the web tonight."
     }
   ],
@@ -243,7 +221,7 @@ window.UNIT10_DATA = {
       id: 1,
       isExample: true,
       clue: "A member of your family.",
-      viHint: "Một thành viên trong gia đình của bạn.",
+      hint: "Family relation (e.g. aunt, uncle, cousin).",
       icon: "👨‍👩‍👧‍👦",
       answer: "relative",
       accepted: ["relative"],
@@ -253,7 +231,7 @@ window.UNIT10_DATA = {
       id: 2,
       isExample: false,
       clue: "You study with this person.",
-      viHint: "Bạn học cùng với người này ở trường.",
+      hint: "Think of school: class + mate.",
       icon: "🎒",
       answer: "classmate",
       accepted: ["classmate"],
@@ -263,7 +241,7 @@ window.UNIT10_DATA = {
       id: 3,
       isExample: false,
       clue: "You write to this person.",
-      viHint: "Bạn thường viết thư hoặc email trao đổi với người này.",
+      hint: "You use a pen or email to write to this friend.",
       icon: "✉️",
       answer: "penfriend",
       accepted: ["penfriend", "pen friend", "pen-friend"],
@@ -273,7 +251,7 @@ window.UNIT10_DATA = {
       id: 4,
       isExample: false,
       clue: "Someone who belongs to a group or club.",
-      viHint: "Người thuộc về một nhóm hoặc câu lạc bộ.",
+      hint: "A club has many ___s.",
       icon: "🪪",
       answer: "member",
       accepted: ["member"],
@@ -283,7 +261,7 @@ window.UNIT10_DATA = {
       id: 5,
       isExample: false,
       clue: "You first met this person a long time ago.",
-      viHint: "Bạn gặp người bạn này lần đầu từ rất lâu rồi (2 từ).",
+      hint: "Two words: not a new friend, an ___ ___.",
       icon: "🕰️",
       answer: "old friend",
       accepted: ["old friend"],
@@ -293,7 +271,7 @@ window.UNIT10_DATA = {
       id: 6,
       isExample: false,
       clue: "You have this person's name and address in your phone.",
-      viHint: "Bạn lưu tên và thông tin của người này trong điện thoại.",
+      hint: "Check your phone's ___ list!",
       icon: "📱",
       answer: "contact",
       accepted: ["contact"],
@@ -303,7 +281,7 @@ window.UNIT10_DATA = {
       id: 7,
       isExample: false,
       clue: "This person lives near you.",
-      viHint: "Người này sống ngay gần nhà bạn.",
+      hint: "Someone living next door or on your street (UK spelling: -our).",
       icon: "🏡",
       answer: "neighbour",
       accepted: ["neighbour", "neighbor"],
@@ -317,109 +295,109 @@ window.UNIT10_DATA = {
       id: 1,
       isExample: true,
       sentence: "We have some penfriends staying with us this weekend.",
-      viTrans: "Cuối tuần này có vài người khách đến ở nhà chúng tôi.",
+      hint: "Look closely at who stays at your house for a weekend.",
       hasMistake: true,
       wrongWord: "penfriends",
       correctWord: "guests",
       accepted: ["guests"],
       options: ["guests", "contacts", "members", "neighbours"],
-      explanation: "'staying with us' (ở lại nhà chơi) dùng 'guests' (khách), không phải 'penfriends' (bạn qua thư)."
+      explanation: "People staying at your home for the weekend are 'guests', not 'penfriends'."
     },
     {
       id: 2,
       isExample: false,
       sentence: "This year I'm lucky because I like all my contacts at school.",
-      viTrans: "Năm nay mình thật may mắn vì mình quý tất cả các bạn cùng lớp ở trường.",
+      hint: "What do you call the people you study with at school?",
       hasMistake: true,
       wrongWord: "contacts",
       correctWord: "classmates",
       accepted: ["classmates"],
       options: ["classmates", "guests", "relatives", "penfriends"],
-      explanation: "Bạn học chung ở trường ('at school') là 'classmates', không dùng 'contacts'."
+      explanation: "People in your class at school are 'classmates', not 'contacts'."
     },
     {
       id: 3,
       isExample: false,
       sentence: "I have a lot of friends, but my best neighbour is Sophie.",
-      viTrans: "Mình có rất nhiều bạn, nhưng bạn thân nhất của mình là Sophie.",
+      hint: "Check the collocation with 'best ___'.",
       hasMistake: true,
       wrongWord: "neighbour",
       correctWord: "friend",
       accepted: ["friend"],
       options: ["friend", "guest", "contact", "member"],
-      explanation: "Cụm từ đúng là 'best friend' (bạn thân nhất), không nói 'best neighbour'."
+      explanation: "The correct phrase is 'best friend', not 'best neighbour'."
     },
     {
       id: 4,
       isExample: false,
       sentence: "Are you a relative of this club?",
-      viTrans: "Bạn có phải là thành viên của câu lạc bộ này không?",
+      hint: "Which word means someone who belongs to a club?",
       hasMistake: true,
       wrongWord: "relative",
       correctWord: "member",
       accepted: ["member"],
       options: ["member", "neighbour", "classmate", "guest"],
-      explanation: "Thành viên của câu lạc bộ ('of this club') là 'member', không phải 'relative' (họ hàng)."
+      explanation: "Someone who belongs to a club is a 'member', not a 'relative'."
     },
     {
       id: 5,
       isExample: false,
       sentence: "We always spend Christmas with our relatives. We have a big family.",
-      viTrans: "Chúng tôi luôn đón Giáng sinh cùng họ hàng. Gia đình chúng tôi rất đông người.",
+      hint: "Does 'relatives' match 'big family'?",
       hasMistake: false,
       wrongWord: null,
       correctWord: null,
       accepted: [],
       options: [],
-      explanation: "Câu này hoàn toàn CHÍNH XÁC! 'relatives' (họ hàng) rất khớp với 'big family'."
+      explanation: "This sentence is CORRECT! 'relatives' matches 'a big family'."
     },
     {
       id: 6,
       isExample: false,
       sentence: "Jack lives next door, so he's my guest, but he's also my best friend.",
-      viTrans: "Jack sống ở nhà bên cạnh, nên cậu ấy là hàng xóm, đồng thời cũng là bạn thân nhất của mình.",
+      hint: "What do we call someone who lives next door?",
       hasMistake: true,
       wrongWord: "guest",
       correctWord: "neighbour",
       accepted: ["neighbour", "neighbor"],
       options: ["neighbour", "relative", "member", "penfriend"],
-      explanation: "'lives next door' (sống nhà bên cạnh) -> phải là 'neighbour' (hàng xóm), không phải 'guest'."
+      explanation: "Someone who lives next door is your 'neighbour', not your 'guest'."
     },
     {
       id: 7,
       isExample: false,
       sentence: "I have over 100 guests on social media.",
-      viTrans: "Mình có hơn 100 liên hệ trên mạng xã hội.",
+      hint: "What do we call people saved on your phone or social media?",
       hasMistake: true,
       wrongWord: "guests",
       correctWord: "contacts",
       accepted: ["contacts", "friends"],
       options: ["contacts", "relatives", "classmates", "neighbours"],
-      explanation: "Những người kết nối trên mạng xã hội / điện thoại dùng từ 'contacts' (không dùng 'guests')."
+      explanation: "People connected on your phone or social media are 'contacts', not 'guests'."
     },
     {
       id: 8,
       isExample: false,
       sentence: "Sarah has a penfriend who lives in France and they write to each other every month.",
-      viTrans: "Sarah có một người bạn qua thư sống ở Pháp và họ viết thư cho nhau mỗi tháng.",
+      hint: "Does 'penfriend' fit 'write to each other every month'?",
       hasMistake: false,
       wrongWord: null,
       correctWord: null,
       accepted: [],
       options: [],
-      explanation: "Câu này CHÍNH XÁC! 'penfriend' đi cùng 'write to each other every month' hoàn toàn đúng nghĩa."
+      explanation: "This sentence is CORRECT! A 'penfriend' is someone you write to regularly."
     },
     {
       id: 9,
       isExample: false,
       sentence: "I got an email today from a close friend who moved to Spain last year.",
-      viTrans: "Hôm nay mình nhận được email từ một người bạn thân đã chuyển sang Tây Ban Nha năm ngoái.",
+      hint: "Check whether 'close friend' is used naturally here.",
       hasMistake: false,
       wrongWord: null,
       correctWord: null,
       accepted: [],
       options: [],
-      explanation: "Câu này CHÍNH XÁC! 'close friend' (bạn thân thiết) được dùng hoàn toàn tự nhiên."
+      explanation: "This sentence is CORRECT! 'close friend' is used accurately."
     }
   ],
 
@@ -429,19 +407,19 @@ window.UNIT10_DATA = {
     extraWords: ["download", "menu", "site"],
     segments: [
       { text: "I started writing a " },
-      { blankId: 1, answer: "blog", isExample: true, viHint: "trang blog" },
+      { blankId: 1, answer: "blog", isExample: true, hint: "Online diary / article site (example)" },
       { text: " a few months ago. It's good fun. I " },
-      { blankId: 2, answer: "post", viHint: "đăng (một bài viết ngắn mỗi tuần)" },
+      { blankId: 2, answer: "post", hint: "Verb: publish a short article on a blog" },
       { text: " a short article every week. Subjects include schoolwork, sports competitions and holidays. I usually " },
-      { blankId: 3, answer: "upload", viHint: "tải lên (một bức ảnh)" },
+      { blankId: 3, answer: "upload", hint: "Verb: put a photo from your device onto the blog" },
       { text: " a photo to go with the story. I try to add a " },
-      { blankId: 4, answer: "link", viHint: "đường dẫn liên kết (đến các trang web khác)" },
+      { blankId: 4, answer: "link", hint: "Noun: a clickable address leading to another website" },
       { text: " to different websites too, so people can " },
-      { blankId: 5, answer: "search", viHint: "tìm kiếm (thêm thông tin)" },
+      { blankId: 5, answer: "search", hint: "Verb: look for more information online" },
       { text: " for more information if they want. This week I want to " },
-      { blankId: 6, answer: "record", viHint: "ghi âm (một tin nhắn thoại)" },
+      { blankId: 6, answer: "record", hint: "Verb: capture your voice as a voice message" },
       { text: " a voice message because I think it'll be fun. " },
-      { blankId: 7, answer: "save", capitalize: true, viHint: "lưu lại (địa chỉ trang web trên máy tính)" },
+      { blankId: 7, answer: "save", capitalize: true, hint: "Verb: store this website address on your computer" },
       { text: " this website address on your computer and you can find my site later." }
     ],
     fullText: "I started writing a blog a few months ago. It's good fun. I post a short article every week. Subjects include schoolwork, sports competitions and holidays. I usually upload a photo to go with the story. I try to add a link to different websites too, so people can search for more information if they want. This week I want to record a voice message because I think it'll be fun. Save this website address on your computer and you can find my site later."
@@ -456,7 +434,7 @@ window.UNIT10_DATA = {
       answerOrder: ["did", "you", "read", "Harry's", "blog", "about", "his holiday"],
       displaySentence: "Did you read Harry's blog about his holiday?",
       acceptedSentences: ["did you read harry's blog about his holiday"],
-      viHint: "Bạn đã đọc blog của Harry về kỳ nghỉ của cậu ấy chưa?",
+      hint: "Past simple question: Did + subject + verb + object...",
       punctuation: "?"
     },
     {
@@ -466,7 +444,7 @@ window.UNIT10_DATA = {
       answerOrder: ["we", "download", "free songs", "from", "a", "website"],
       displaySentence: "We download free songs from a website.",
       acceptedSentences: ["we download free songs from a website"],
-      viHint: "Chúng tôi tải những bài hát miễn phí từ một trang web.",
+      hint: "Start with the subject 'We' + verb + object + 'from a website'.",
       punctuation: "."
     },
     {
@@ -476,7 +454,7 @@ window.UNIT10_DATA = {
       answerOrder: ["go", "to", "the menu", "to see", "all", "the options"],
       displaySentence: "Go to the menu to see all the options.",
       acceptedSentences: ["go to the menu to see all the options"],
-      viHint: "Hãy vào bảng chọn (menu) để xem tất cả các tùy chọn.",
+      hint: "Imperative instruction: 'Go to...' + purpose 'to see...'.",
       punctuation: "."
     },
     {
@@ -486,7 +464,7 @@ window.UNIT10_DATA = {
       answerOrder: ["Let's", "start", "a chat", "on the", "message board"],
       displaySentence: "Let's start a chat on the message board.",
       acceptedSentences: ["let's start a chat on the message board"],
-      viHint: "Hãy bắt đầu cuộc trò chuyện trên bảng tin diễn đàn nhé.",
+      hint: "Suggestion: 'Let's' + verb + object + place.",
       punctuation: "."
     },
     {
@@ -496,7 +474,7 @@ window.UNIT10_DATA = {
       answerOrder: ["don't", "forget", "to save", "your document"],
       displaySentence: "Don't forget to save your document.",
       acceptedSentences: ["don't forget to save your document"],
-      viHint: "Đừng quên lưu tài liệu của bạn lại nhé.",
+      hint: "Negative imperative: 'Don't' + verb + 'to save...'.",
       punctuation: "."
     },
     {
@@ -509,7 +487,7 @@ window.UNIT10_DATA = {
         "i'll do some research on the web tonight",
         "tonight i'll do some research on the web"
       ],
-      viHint: "Tối nay mình sẽ tìm hiểu một số thông tin trên mạng.",
+      hint: "Future sentence: 'I'll do' + 'some research' + place + time.",
       punctuation: "."
     }
   ],
@@ -517,14 +495,14 @@ window.UNIT10_DATA = {
   // Exercise 5: Pronunciation — Vowel sounds
   ex5: {
     buckets: [
-      { id: "ei", ipa: "/eɪ/", cue: "như 'day'", maxSlots: 1 },
-      { id: "aa", ipa: "/ɑː/", cue: "như 'car'", maxSlots: 1 },
-      { id: "e", ipa: "/e/", cue: "như 'bed'", maxSlots: 2 },
-      { id: "i", ipa: "/ɪ/", cue: "như 'sit'", maxSlots: 1 },
-      { id: "o", ipa: "/ɒ/", cue: "như 'hot'", maxSlots: 1 },
-      { id: "ou", ipa: "/əʊ/", cue: "như 'go'", maxSlots: 2 },
-      { id: "oo", ipa: "/ɔː/", cue: "như 'door'", maxSlots: 1 },
-      { id: "er", ipa: "/ɜː/", cue: "như 'bird'", maxSlots: 1 }
+      { id: "ei", ipa: "/eɪ/", cue: "as in 'day'", maxSlots: 1 },
+      { id: "aa", ipa: "/ɑː/", cue: "as in 'car'", maxSlots: 1 },
+      { id: "e", ipa: "/e/", cue: "as in 'bed'", maxSlots: 2 },
+      { id: "i", ipa: "/ɪ/", cue: "as in 'sit'", maxSlots: 1 },
+      { id: "o", ipa: "/ɒ/", cue: "as in 'hot'", maxSlots: 1 },
+      { id: "ou", ipa: "/əʊ/", cue: "as in 'go'", maxSlots: 2 },
+      { id: "oo", ipa: "/ɔː/", cue: "as in 'door'", maxSlots: 1 },
+      { id: "er", ipa: "/ɜː/", cue: "as in 'bird'", maxSlots: 1 }
     ],
     words: [
       { word: "neighbour", bucket: "ei", isExample: true, parts: ["n", "eigh", "bour"], ipa: "/ˈneɪ.bər/" },
@@ -557,7 +535,7 @@ window.UNIT10_DATA = {
             answer: "neighbour",
             accepted: ["neighbour", "neighbor"],
             isExample: true,
-            viHint: "hàng xóm",
+            hint: "Person who lives near your house",
             options: ["neighbour", "member", "contact", "guest"]
           },
           { text: ", Cathy." }
@@ -583,7 +561,7 @@ window.UNIT10_DATA = {
             firstLetter: "g",
             answer: "guests",
             accepted: ["guests"],
-            viHint: "những vị khách (số nhiều, bắt đầu bằng g)",
+            hint: "People staying at your house this weekend (plural)",
             options: ["guests", "groups", "games", "guides"]
           },
           { text: " staying this weekend." }
@@ -604,7 +582,7 @@ window.UNIT10_DATA = {
             firstLetter: "c",
             answer: "climbing",
             accepted: ["climbing"],
-            viHint: "leo núi / leo tường (Vertical Club = CLB leo núi)",
+            hint: "An activity at the Vertical Club (going ___)",
             options: ["climbing", "cycling", "camping", "cooking"]
           },
           { text: ". I'm a " },
@@ -613,7 +591,7 @@ window.UNIT10_DATA = {
             firstLetter: "m",
             answer: "member",
             accepted: ["member"],
-            viHint: "thành viên (của câu lạc bộ)",
+            hint: "Someone who belongs to a club",
             options: ["member", "manager", "menu", "message"]
           },
           { text: " of the Vertical Club. I'm going to " },
@@ -622,7 +600,7 @@ window.UNIT10_DATA = {
             firstLetter: "s",
             answer: "search",
             accepted: ["search"],
-            viHint: "tìm kiếm (trực tuyến)",
+            hint: "Look for film times online",
             options: ["search", "save", "site", "send"]
           },
           { text: " online too and see what films are on at the cinema." }
@@ -638,7 +616,7 @@ window.UNIT10_DATA = {
             firstLetter: "c",
             answer: "classmate",
             accepted: ["classmate"],
-            viHint: "bạn cùng lớp (ở trường)",
+            hint: "Someone who studies with you at school",
             options: ["classmate", "contact", "cousin", "coach"]
           },
           { text: " at school called Will. He writes articles about local events and posts them in a " },
@@ -647,7 +625,7 @@ window.UNIT10_DATA = {
             firstLetter: "b",
             answer: "blog",
             accepted: ["blog"],
-            viHint: "trang blog viết bài",
+            hint: "Website where someone regularly posts articles",
             options: ["blog", "board", "book", "box"]
           },
           { text: "." }
@@ -663,7 +641,7 @@ window.UNIT10_DATA = {
             firstLetter: "l",
             answer: "link",
             accepted: ["link"],
-            viHint: "đường dẫn liên kết (link)",
+            hint: "Clickable web address to open his blog",
             options: ["link", "list", "letter", "line"]
           },
           { text: "?" }
