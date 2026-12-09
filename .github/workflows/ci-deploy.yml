@@ -1,0 +1,63 @@
+name: Test, Build & Deploy to GitHub Pages
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  test-and-build:
+    name: Test & Package Static Site
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Run platform automated tests
+        run: node tests/verify_platform.js
+
+      - name: Package static assets into dist/
+        run: |
+          mkdir -p dist
+          cp .nojekyll index.html contact.html README.md dist/
+          cp -r css js assets docs dist/
+
+      - name: Upload packaged site artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: play2learn-dist
+          path: dist/
+
+  deploy:
+    name: Deploy to gh-pages
+    needs: test-and-build
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Download packaged site artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: play2learn-dist
+          path: dist/
+
+      - name: Publish dist/ to gh-pages branch
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./dist
+          publish_branch: gh-pages
+          commit_message: "Deploy Play2Learn Platform (${{ github.sha }})"

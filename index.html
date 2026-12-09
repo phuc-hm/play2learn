@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Play2Learn Platform — Interactive Teaching &amp; Learning Games</title>
+  <meta
+    name="description"
+    content="Component-based interactive teaching platform. Load a Game Asset to play in Solo or 2-Team Race mode, or use AI Authoring Create Mode to build custom games."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+  <div id="app"></div>
+
+  <footer class="app-footer app-footer-minimal">
+    <span class="footer-brand">© 2026 Play2Learn Platform</span>
+    <a class="footer-link" href="./contact.html">Contact</a>
+  </footer>
+
+  <!-- Platform Core & Utilities -->
+  <script src="./js/schema.js"></script>
+  <script src="./js/utils.js"></script>
+  <script src="./js/audio.js"></script>
+  <script src="./js/illustrations.js"></script>
+
+  <!-- Fixed Platform Components -->
+  <script src="./js/components/fixed/ModePicker.js"></script>
+  <script src="./js/components/fixed/HeaderAndSidebar.js"></script>
+  <script src="./js/components/fixed/AnswerKeyModal.js"></script>
+
+  <!-- Custom Components: Team Arena & 8 Quest Renderers -->
+  <script src="./js/components/custom/TeamArenaConfig.js"></script>
+  <script src="./js/components/custom/quests/FlashcardsQuest.js"></script>
+  <script src="./js/components/custom/quests/DefinitionMatchQuest.js"></script>
+  <script src="./js/components/custom/quests/BugHunterQuest.js"></script>
+  <script src="./js/components/custom/quests/ClozePassageQuest.js"></script>
+  <script src="./js/components/custom/quests/SentenceScrambleQuest.js"></script>
+  <script src="./js/components/custom/quests/CategorySortQuest.js"></script>
+  <script src="./js/components/custom/quests/DialogueQuest.js"></script>
+  <script src="./js/components/custom/quests/BossBlitzQuest.js"></script>
+
+  <!-- Create Mode (AI Guide & Live Validator) -->
+  <script src="./js/components/create/CreateGuideView.js"></script>
+
+  <!-- Platform Engine -->
+  <script src="./js/app.js"></script>
+</body>
+</html>
